@@ -2,3 +2,4 @@ fastapi
 uvicorn
 oracledb
 passlib[bcrypt]
+python-dotenv
