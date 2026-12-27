@@ -1,8 +1,16 @@
+import os
+
 import oracledb
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Configuração de conexão com o banco Oracle
-dsn = oracledb.makedsn("oracle.fiap.com.br", 1521, service_name="ORCL")
-conn = oracledb.connect(user="rm558885", password="140106", dsn=dsn)
+conn = oracledb.connect(
+    user=os.getenv("ORACLE_USER"),
+    password=os.getenv("ORACLE_PASSWORD"),
+    dsn=os.getenv("ORACLE_DSN"),
+)
 
 def create_user(username: str, email: str, password_hash: str):
     cursor = conn.cursor()
